@@ -4,6 +4,7 @@ _Creating this entry as the only useful article I found to debug this issue was 
 Use the Partner API to update a custom field, on a custom object, installed via a managed package.
 
 
+
 While the integration flow worked correctly in TEST/UAT - we were receiving the following error in Production: 
 ```
 [InvalidSObjectFault [ApiQueryFault [ApiFault exceptionCode='INVALID_TYPE'
@@ -14,11 +15,13 @@ sObject type 'MANAGED_PACKAGE_OBJECT__C' is not supported. If you are attempting
 _(I've replaced the Fields / Object names to example values. CUSTOMFIELD__C is a custom field added to a MANAGED_PACAKGE_OBJECT__C which was installed as part of the managed package.)_
 
 
+
 **We made the following assertions:**
 -> FLS was set for the object via a Permission Set assigned to the Integration User.
 -> Object create/edit was given to a Permission Set assigned to the Integration Users.
 
 But we could still not write to the object
+
 
 ## Fix:
 To be able to correctly find the Object/Fields via the Partner API - the Integration User **NEEDS** a license to a managed package to be able to interact with the Object/Fields installed via managed package.
