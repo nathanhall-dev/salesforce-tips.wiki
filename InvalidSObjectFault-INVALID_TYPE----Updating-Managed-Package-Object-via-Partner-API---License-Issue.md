@@ -24,7 +24,7 @@ But we could still not write to the object
 To be able to correctly find the Object/Fields via the Partner API - the Integration User **NEEDS** a license to a managed package to be able to interact with the Object/Fields installed via managed package.
 
 
-**Understanding why:**
+### Understanding why:
 While in TEST/UAT scenarios these are the previous Integration User + Permission Set, without license assigned, this is because the package at a TEST/UAT level did not need the license assigned to interact with this. (Think how standard Salesforce licesnsing works, only paying for active Users in Produciton - not at a dev level),
 
 In Production, for any user to access the managed package - a user must have a license. In retrospect, this clearly applies to Integration users.
