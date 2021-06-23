@@ -5,7 +5,7 @@ Use the Partner API to update a custom field, on a custom object, installed via 
 
 
 
-While the integration flow worked correctly in TEST/UAT - we were receiving the following error in Production: 
+While the integration flow worked correctly in developer sandboxes - Production flow was throwing an error that had not been seen in testing:
 ```
 [InvalidSObjectFault [ApiQueryFault [ApiFault exceptionCode='INVALID_TYPE'
 exceptionMessage='CUSTOMFIELD_C FROM MANAGED_PACKAGE_OBJECT__C WHERE EXTIDFIELD__C
@@ -17,10 +17,11 @@ _(I've replaced the Fields / Object names to example values. CUSTOMFIELD__C is a
 
 
 **We made the following assertions:**
--> FLS was set for the object via a Permission Set assigned to the Integration User.
+
+-> FLS was correctly set for the object via a Permission Set assigned to the Integration User.
 -> Object create/edit was given to a Permission Set assigned to the Integration Users.
 
-But we could still not write to the object
+But the integration could still not read/write to the object
 
 
 ## Fix:
