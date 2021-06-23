@@ -1,6 +1,7 @@
 _Creating this entry as the only useful article I found to debug this issue was a comment, on a blog post, from 2016 (Link below)_
 
-**Scenario:** We wanted to use the Partner API to update a custom object, installed via a managed package.
+## Scenario: 
+We wanted to use the Partner API to update a custom object, installed via a managed package.
 
 I've replaced the Fields / Object names to example values. CUSTOMFIELD__C is a custom field added to a MANAGED_PACAKGE_OBJECT__C which was installed as part of the managed package.
 
@@ -21,7 +22,7 @@ sObject type 'MANAGED_PACKAGE_OBJECT__C' is not supported. If you are attempting
 
 But we could still not write to the object
 
-**Fix**:
+## Fix:
 To be able to correctly find the Object/Fields via the Partner API - the Integration User **NEEDS** a license to a managed package to be able to interact with the Object/Fields installed via managed package.
 
 
