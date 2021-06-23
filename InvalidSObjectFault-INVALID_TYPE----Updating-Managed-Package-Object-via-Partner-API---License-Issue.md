@@ -1,7 +1,8 @@
 _Creating this entry as the only useful article I found to debug this issue was a comment, on a blog post, from 2013 (Link below)_
 
 ## Scenario: 
-> Use the Partner API to update a custom field, on a custom object, installed via a managed package.
+Use the Partner API to update a custom field, on a custom object, installed via a managed package.
+
 
 While the integration flow worked correctly in TEST/UAT - we were receiving the following error in Production: 
 ```
