@@ -3,18 +3,15 @@ _Creating this entry as the only useful article I found to debug this issue was 
 ## Scenario: 
 We wanted to use the Partner API to update a custom object, installed via a managed package.
 
-I've replaced the Fields / Object names to example values. CUSTOMFIELD__C is a custom field added to a MANAGED_PACAKGE_OBJECT__C which was installed as part of the managed package.
-
-While working okay in TEST/UAT - we were receiving the following error in Production: 
+While the integration flow worked correctly in TEST/UAT - we were receiving the following error in Production: 
 ```
 [InvalidSObjectFault [ApiQueryFault [ApiFault exceptionCode='INVALID_TYPE'
-
 exceptionMessage='CUSTOMFIELD_C FROM MANAGED_PACKAGE_OBJECT__C WHERE EXTIDFIELD__C
 ERROR at Row:1:Column:41
-
 sObject type 'MANAGED_PACKAGE_OBJECT__C' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names.'
-
 ```
+_(I've replaced the Fields / Object names to example values. CUSTOMFIELD__C is a custom field added to a MANAGED_PACAKGE_OBJECT__C which was installed as part of the managed package.)_
+
 
 **We made the following assertions:**
 -> FLS was set for the object via a Permission Set assigned to the Integration User.
